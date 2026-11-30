@@ -10,3 +10,5 @@ python3 test/placement.py /tmp/dk-ex   # % of each popover covering other items;
 ```
 
 `check.py` exits non-zero if any page logs an error, shows "undefined" or "[object Object]", or fails to draw; broken JSON must show the on-page message.
+
+`score.py KIT SKILL RUN_DIR...` scores pages a model made (see [improve-with-haiku](../.claude/skills/maintain-diagram-kit/improve-with-haiku.md)).

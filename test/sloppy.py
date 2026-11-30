@@ -29,14 +29,16 @@ for t in minimal:
   long["title"] = LONG
   put("long", json.dumps(long))
   put("html", json.dumps(good).replace(good["title"], "<img src=x onerror=alert(1)>" + good["title"], 1))
-# system-plan: lanes by alias, bands keyed by alias, a loop, a self edge, a missing id, source/target edges.
+# system-plan: lanes by alias, bands keyed by alias, a loop, a self edge, a missing id, source/target edges, and a crowded lane whose groups are a list, a number, HTML and a loner.
 src = (root / "system-plan.html").read_text()
 block = re.search(r'(<script id="diagram-data" type="application/json">)(.*?)(</script>)', src, re.S)
 lanes = {"title": "T", "bands": {"top": "Runs it", "bottom": "Checks it"}, "lanes": {"from": "Feeds it"}, "nodes": [
   {"id": "p", "lane": "people", "label": "People"}, {"id": "s", "lane": "main", "label": "Sys"},
   {"id": "a", "lane": "part", "label": "A"}, {"id": "b", "lane": "part", "label": "B"}, {"id": "c", "lane": "part", "label": "C"},
-  {"id": "w", "lane": "watchers", "label": "Watch"}],
+  {"id": "w", "lane": "watchers", "label": "Watch"},
+  *[{"label": f"Feed {i}", "lane": "from", "group": [["Listed"], 7, "<b>Bold</b>", "Loner"][min(i // 3, 3)]} for i in range(10)]],
   "edges": [{"source": "p", "target": "a", "label": "x"}, {"from": "a", "to": "b"}, {"from": "b", "to": "c"}, {"from": "c", "to": "a", "label": "back"},
-            {"from": "b", "to": "b"}, {"from": "ghost", "to": "a"}, {"from": "c", "to": "w", "label": "ring"}]}
+            {"from": "b", "to": "b"}, {"from": "ghost", "to": "a"}, {"from": "c", "to": "w", "label": "ring"},
+            {"from": "feed-0", "to": "a", "label": "one"}, {"from": "feed-1", "to": "a", "label": "two"}, {"from": "feed-3", "to": "feed-4"}]}
 (out / "system-plan-lanes.html").write_text(src[:block.start(2)] + json.dumps(lanes) + src[block.end(2):])
 print(sorted(p.name for p in out.iterdir()))

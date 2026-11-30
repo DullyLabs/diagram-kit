@@ -36,3 +36,4 @@ Someone has to explain a large piece of work to the people who will build it, an
 3. Run `python3 src/build.py`, then the checks in [test/README.md](../../../test/README.md).
 4. Look at it: light, dark, 390 px wide, ≡ on, and the `-long` and `-minimal` pages from `test/sloppy.py`. Retake `skills/<name>/screenshot.png` at 1200 px wide with one detail open.
 5. Keep each generator `SKILL.md` short enough for a small model: steps, checks, Fields, Words, example.
+6. To make a skill or template work better for small models, test it on fresh Haiku agents: [improve-with-haiku.md](improve-with-haiku.md).

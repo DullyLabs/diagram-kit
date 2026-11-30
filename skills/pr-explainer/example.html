@@ -363,7 +363,7 @@ const pick=(v,map,dflt)=>{const k=txt(v).toLowerCase();return Object.hasOwn(map,
 const slug=s=>txt(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-'); // ids: case, spaces and punctuation don't matter
 const yes=v=>v===true||/^(true|yes|y|1)$/i.test(txt(v));
 
-let onShow=()=>{},onHide=()=>{},keepOpen=()=>false,popOpts;
+let onShow=()=>{},onHide=()=>{},onAll=()=>{},keepOpen=()=>false,popOpts;
 const main=el('main'),header=el('header'),footer=el('footer');
 // One popover for boxes and arrows: hover or focus shows, click or Enter pins, Esc or × closes.
 const pop=el('aside','detail'),popTitle=el('h2'),popBody=el('p'),closer=el('button','close','×');
@@ -569,13 +569,13 @@ function boot(key,render){
   if(!data||typeof data!=='object')data={};
   for(const k in Object(data.style))if(k.startsWith('--'))document.documentElement.style.setProperty(k,txt(data.style[k])); // look tweaks: any variable from the top of the stylesheet
   const title=txt(data.title)||'Untitled';
-  if(title==='REPLACE_ME')return card('No diagram yet',['Replace {"title":"REPLACE_ME"} in this file with your JSON, in the format SKILL.md shows. Change nothing else.'],'',  'amber');
+  if(/^REPLACE.ME$/.test(title))return card('No diagram yet',['Replace the JSON block in this file with your JSON, in the format SKILL.md shows. Change nothing else.'],'','amber'); // the placeholder's own text is not spelled out here, so a filled page never contains it
   if(!list(data[key]).length)return card(title,['This diagram is empty. Add items to "'+key+'" in the JSON block, as SKILL.md shows.'],'','amber');
   try{
     document.title=title;
     const bar=el('div','bar'),h1=el('h1',title.length>40?'long':'',title),all=el('button','toggle','≡');all.title=all.ariaLabel='Show all details';
     all.type='button';all.setAttribute('aria-pressed','false');
-    all.addEventListener('click',()=>all.setAttribute('aria-pressed',document.body.classList.toggle('all')));
+    all.addEventListener('click',()=>{all.setAttribute('aria-pressed',document.body.classList.toggle('all'));onAll()});
     const copy=el('button','toggle','⧉');copy.type='button';copy.title=copy.ariaLabel='Copy as Markdown';
     copy.addEventListener('click',()=>{
       const one=s=>s.replace(/\s*\n+\s*/g,' ').trim(),tag=b=>b.querySelector('.tag')?.textContent;

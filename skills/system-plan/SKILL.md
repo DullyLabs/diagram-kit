@@ -5,53 +5,35 @@ description: Use when planning a large epic that reads from some systems, change
 
 # System plan
 
-1. Learn the system from its README, docs and file list, at most 10 files in all; open code only to settle a fact. You need what moves between which pieces, not how the code works. Then search the code once for what leaves the system (URLs, API keys, SDKs, sync, files shared out): each is a box, and the reader needs every one. This SKILL.md is all you need from the kit: never open its templates, `src/`, `test/` or other docs.
-2. List what feeds the system, its parts, who it serves, and, if any, the people who run it and what checks that it works.
-3. Write your JSON to a file, shaped exactly like the example below, then fill the template with the `fill.py` beside this SKILL.md (`skills/system-plan/fill.py` in the kit):
-   `python3 <this skill's folder>/fill.py <epic>.json <epic>-plan.html`
-   It prints what to fix (bad JSON, long labels, unknown ids, too many wires); fix the JSON and run it again until it says `wrote`.
-   No shell? Reply with only your JSON and tell the user to paste it over `{"title":"REPLACE_ME"}` in a copy of `template.html`.
-4. Keep the wires few, because each one is drawn:
-   - 8 to 14 edges; draw the flows the reader must know and leave out the rest;
-   - one edge per pair of boxes; a two-way flow is one edge whose label says both ways;
-   - never join the system box to its own parts; link outside boxes straight to the part they touch;
-   - a box both read from and written to (a database, a cloud) is one box in `feeds`;
-   - every box outside the system has at least one edge; drop any box you can't join to something.
-5. Labels: 40 characters at most, plain text, no HTML or markdown; a name you are not sure of ends with `(guess)`. `caption` and `footnote` are about the subject, never about how you made the page. `sources` lists only pages you opened; otherwise leave it out.
-6. Tell the user the file path and ask them to open it in a browser. You cannot open it yourself.
+1. Read the system's README and docs, then grep its code for what crosses its edge: URLs, API keys, SDKs, sync, shared files. Each of those is a box. Stop reading once you can name every box.
+2. Write `<name>.json`, shaped like the example below. This page and `fill.py` are all you use from the kit:
+   - one `system` box, and in each other lane as many boxes as the ask needs;
+   - an edge for each flow the reader must follow, parts included; join outside boxes to the part they touch, and write a two-way flow as one edge whose label says both ways;
+   - every box has at least one edge;
+   - in a lane with more than 8 boxes, give each box a `group`.
+3. Run `python3 fill.py <name>.json <name>.html` with the `fill.py` in this skill's folder. It lists anything to fix; fix the JSON and rerun until it prints `wrote`.
+4. Give the user the HTML path to open in a browser.
 
-Write for a busy reader who must get up to speed: every word must help them understand the content, so cut anything else and never explain how to use the page. The title says plainly what the page covers; no teasers, puns or jokes.
+Write for a busy reader getting up to speed. The title names the subject plainly. Labels name the real thing in 40 characters or fewer; details are one or two plain sentences of 200 characters or fewer. Mark a name you are unsure of with `(guess)`. The `caption` gives the one fact about the subject that frames the page; `footnote` points to the code it came from; `sources` lists web pages you opened.
 
 ## Fields
 
 | Field | What to write |
 |---|---|
-| `title` | The epic, in under 8 words |
-| `summary` | One sentence: what the epic changes and for whom |
-| `nodes` | `{id, lane, label, detail}`; `id` is one lowercase word; at most 4 per lane |
-| `nodes[].lane` | One of `feeds`, `system` (exactly one node), `part` (parts of the system), `serves`, `runs` (people who run it), `checks` (what tells them it worked) |
-| `nodes[].status` | One of `new`, `changed`, `unsure`. Leave it out for existing systems |
-| `edges` | `{from, to, label, detail}` using node ids; `label` says what moves ("orders, every hour"). Link straight to a part when you know which part it touches |
-| `lanes` | A heading for each lane that says what it is in this story, 40 characters at most: `{"feeds": "Where every answer starts", "serves": "Who waits on the totals"}`. Never "Inputs" or "Consumers" |
-| `plan` | 3–5 steps in the order they must happen: `{label, detail, boxes}`; `boxes` lists the node ids the step touches |
-| `nodes[].risks` | Optional: what can go wrong at this box, `{label, detail}` |
-| `plan[].phase`, `owner`, `needs` | Optional, for a plan people will build from: `phase` is a name from `phases`, `owner` is who does it, `needs` lists the labels of steps that must finish first. Put the box the step mostly changes first in `boxes` |
-| `phases` | Optional, with jobs: `{label, when, detail}` in order, such as "Build", "Switch", "Clean up" |
-| `eyebrow`, `caption`, `footnote`, `sources` | Optional; leave out if unsure |
-| `style` | Optional look tweaks: variables from the top of the template's `<style>`, such as `{"--radius": "8px", "--serif": "system-ui"}`. A colour set here applies in light and dark mode |
+| `title` | The subject, in under 8 words |
+| `summary` | One sentence: what the system does, or what the epic changes, and for whom |
+| `nodes` | `{id, lane, label, detail}`; `id` is one lowercase word |
+| `nodes[].lane` | `feeds` (systems it reads from), `system` (exactly one), `part` (services or steps inside it), `stores` (its databases, caches and queues), `serves` (who or what uses its output), `runs` (people who run it), `checks` (what shows it works) |
+| `nodes[].group` | Only in a lane with more than 8 boxes: the kind of box it is ("Candidate sources", "Feature stores"), the same words on 2 or more boxes; 2 to 6 groups a lane. The page shows a group as one box that opens |
+| `nodes[].status` | Only for a change: `new`, `changed` or `unsure` |
+| `nodes[].risks` | Optional: `{label, detail}` for what can go wrong at this box |
+| `edges` | `{from, to, label, detail}`; `label` says what moves ("orders, every hour") |
+| `lanes` | A heading per lane saying what it is in this story: `{"feeds": "Where every answer starts", "serves": "Who waits on the totals"}` |
+| `plan` | Only for an epic: 3–5 steps in order, `{label, detail, boxes}`, `boxes` being the node ids it touches. Add `phase`, `owner` and `needs` (labels of steps that finish first) for a plan people will build from |
+| `phases` | With phased steps: `{label, when, detail}` in order |
+| `eyebrow`, `caption`, `footnote`, `sources` | Optional |
 
-## Words
-
-Plain words, not jargon:
-
-| Say | Not |
-|---|---|
-| sends to / reads from | publishes to / consumes |
-| asks for | calls, invokes |
-| copy of | replica, mirror |
-| shows | exposes, surfaces |
-| owned by | stewarded by |
-| not sure yet | TBD |
+Use plain words: "sends to", "reads from", "asks for", "copy of", "shows", "not sure yet".
 
 ## Example
 
