@@ -18,6 +18,6 @@ for size in sys.argv[2:] or ["1200x900", "800x700"]:
     out = subprocess.run([C, "--headless=new", "--disable-gpu", f"--user-data-dir={tmp/'prof'}", f"--window-size={size.replace('x', ',')}",
                           "--virtual-time-budget=4000", "--dump-dom", f.as_uri()], capture_output=True, text=True).stdout
     m = re.search(r'data-probe="([^"]*)"', out)
-    vals = m.group(1).split(",") if m else []
+    vals = [v for v in m.group(1).split(",") if v] if m else []
     worst = max((int(v.rstrip("!")) for v in vals), default=-1)
     print(f"{size:9} {t.stem:13} items={len(vals):<3} worst cover={worst}%  off-screen={sum(v.endswith('!') for v in vals)}  [{m.group(1) if m else 'NO PROBE'}]")

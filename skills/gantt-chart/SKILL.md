@@ -59,132 +59,30 @@ Plain words, not jargon:
 <!-- example -->
 ```json
 {
-  "title": "Empire State Building: build schedule",
-  "eyebrow": "Empire State Building · 1929–1931",
-  "summary": "The world's tallest building went from first steel to open doors in thirteen months, and finished ahead of plan.",
-  "today": "1930-07-27",
-  "kinds": [
-    {
-      "label": "Ground",
-      "detail": "Clearing the site and digging down to rock."
-    },
-    {
-      "label": "Paper",
-      "detail": "Contracts that had to be signed before anything could rise."
-    },
-    {
-      "label": "Steel",
-      "detail": "The frame, at four and a half floors a week."
-    },
-    {
-      "label": "Finishing",
-      "detail": "Everything after the frame: mast, interiors, opening day."
-    }
-  ],
-  "tasks": [
-    {
-      "label": "Start tearing down the hotel",
-      "end": "1929-10-01",
-      "kind": "Ground",
-      "done": true,
-      "detail": "The old Waldorf-Astoria stood on the site.\nIt closed in May 1929."
-    },
-    {
-      "label": "Award the steel contract",
-      "end": "1930-01-12",
-      "kind": "Paper",
-      "done": true,
-      "detail": "57,480 tons of it."
-    },
-    {
-      "label": "Dig the foundations",
-      "start": "1930-01-22",
-      "end": "1930-03-17",
-      "kind": "Ground",
-      "done": true,
-      "needs": [
-        "Start tearing down the hotel"
-      ],
-      "detail": "Two shifts of 300 men dig 55 feet down, around the clock.\nThe building itself starts on 17 March.",
-      "risks": [
-        {
-          "label": "The hotel is still coming down",
-          "detail": "Digging began before the old hotel had been completely demolished."
-        }
-      ]
-    },
-    {
-      "label": "Raise the steel frame",
-      "start": "1930-04-01",
-      "end": "1930-09-19",
-      "kind": "Steel",
-      "owner": "Starrett Brothers and Eken",
-      "gate": true,
-      "done": 50,
-      "needs": [
-        "Award the steel contract",
-        "Dig the foundations"
-      ],
-      "detail": "Half the frame is up by 27 July.\nIt tops out twelve days ahead of schedule.",
-      "risks": [
-        {
-          "label": "Five workers died",
-          "detail": "The official count for the whole build. Newspapers of the day reported more."
-        }
-      ]
-    },
-    {
-      "label": "Steel reaches floor 26",
-      "end": "1930-06-20",
-      "kind": "Steel",
-      "done": true,
-      "detail": "Eleven weeks after the first column went in."
-    },
-    {
-      "label": "Top out the mooring mast",
-      "start": "1930-09-19",
-      "end": "1930-11-21",
-      "kind": "Finishing",
-      "gate": true,
-      "needs": [
-        "Raise the steel frame"
-      ],
-      "detail": "Work on the mast starts once the steel tops out."
-    },
-    {
-      "label": "Finish the building",
-      "start": "1930-09-19",
-      "end": "1931-04-11",
-      "kind": "Finishing",
-      "gate": true,
-      "needs": [
-        "Raise the steel frame"
-      ],
-      "detail": "Complete twelve days ahead of schedule."
-    },
-    {
-      "label": "Open the doors",
-      "end": "1931-05-01",
-      "kind": "Finishing",
-      "needs": [
-        "Finish the building"
-      ],
-      "detail": "Forty-five days ahead of the planned opening.",
-      "risks": [
-        {
-          "label": "Nobody to rent it",
-          "detail": "Only 23 percent of the space was let in the first year.\nNew Yorkers called it the Empty State Building."
-        }
-      ]
-    }
-  ],
-  "caption": "Demolition to opening day, as it stood on 27 July 1930.",
-  "sources": [
-    {
-      "label": "Wikipedia · Empire State Building",
-      "url": "https://en.wikipedia.org/wiki/Empire_State_Building"
-    }
-  ]
+ "title": "Empire State Building: build schedule",
+ "eyebrow": "Empire State Building · 1929–1931",
+ "summary": "The world's tallest building went from first steel to open doors in thirteen months, and finished ahead of plan.",
+ "today": "1930-07-27",
+ "kinds": [
+  {"label": "Ground", "detail": "Clearing the site and digging down to rock."},
+  {"label": "Paper", "detail": "Contracts that had to be signed before anything could rise."},
+  {"label": "Steel", "detail": "The frame, at four and a half floors a week."},
+  {"label": "Finishing", "detail": "Everything after the frame: mast, interiors, opening day."}
+ ],
+ "tasks": [
+  {"label": "Start tearing down the hotel", "end": "1929-10-01", "kind": "Ground", "done": true, "detail": "The old Waldorf-Astoria stood on the site.\nIt closed in May 1929."},
+  {"label": "Award the steel contract", "end": "1930-01-12", "kind": "Paper", "done": true, "detail": "57,480 tons of it."},
+  {"label": "Dig the foundations", "start": "1930-01-22", "end": "1930-03-17", "kind": "Ground", "done": true, "needs": ["Start tearing down the hotel"], "detail": "Two shifts of 300 men dig 55 feet down, around the clock.\nThe building itself starts on 17 March.", "risks": [{"label": "The hotel is still coming down", "detail": "Digging began before the old hotel had been completely demolished."}]},
+  {"label": "Raise the steel frame", "start": "1930-04-01", "end": "1930-09-19", "kind": "Steel", "owner": "Starrett Brothers and Eken", "gate": true, "done": 50, "needs": ["Award the steel contract", "Dig the foundations"], "detail": "Half the frame is up by 27 July.\nIt tops out twelve days ahead of schedule.", "risks": [{"label": "Five workers died", "detail": "The official count for the whole build. Newspapers of the day reported more."}]},
+  {"label": "Steel reaches floor 26", "end": "1930-06-20", "kind": "Steel", "done": true, "detail": "Eleven weeks after the first column went in."},
+  {"label": "Top out the mooring mast", "start": "1930-09-19", "end": "1930-11-21", "kind": "Finishing", "gate": true, "needs": ["Raise the steel frame"], "detail": "Work on the mast starts once the steel tops out."},
+  {"label": "Finish the building", "start": "1930-09-19", "end": "1931-04-11", "kind": "Finishing", "gate": true, "needs": ["Raise the steel frame"], "detail": "Complete twelve days ahead of schedule."},
+  {"label": "Open the doors", "end": "1931-05-01", "kind": "Finishing", "needs": ["Finish the building"], "detail": "Forty-five days ahead of the planned opening.", "risks": [{"label": "Nobody to rent it", "detail": "Only 23 percent of the space was let in the first year.\nNew Yorkers called it the Empty State Building."}]}
+ ],
+ "caption": "Demolition to opening day, as it stood on 27 July 1930.",
+ "sources": [
+  {"label": "Wikipedia · Empire State Building", "url": "https://en.wikipedia.org/wiki/Empire_State_Building"}
+ ]
 }
 ```
 <!-- /example -->

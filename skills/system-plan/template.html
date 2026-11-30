@@ -435,6 +435,12 @@ boot('nodes',data=>{
   for(let i=0;i<inner.size;i++)edges.forEach(e=>{if(!back.has(e)&&inner.has(e.from)&&inner.has(e.to))rank[e.to]=Math.max(rank[e.to],rank[e.from]+1)});
   const width=Math.min(3,1+Math.max(0,...Object.values(rank))),columns=[...Array(width)].map(()=>el('div','column'));
   parts.style.setProperty('--cols',width);parts.append(...columns);
+  // Each outer box sits level with what it links to, so wires run straight instead of crossing: side lanes by row, top and bottom by column.
+  const col=id=>Math.min(rank[id],width-1),row={},byCol={};
+  nodes.filter(n=>n.lane==='part').forEach(n=>row[n.id]=1+(byCol[col(n.id)]=(byCol[col(n.id)]??-1)+1));
+  const at=n=>{const far=edges.flatMap(e=>e.from===n.id?[e.to]:e.to===n.id?[e.from]:[]).filter(id=>inner.has(id)||nodes.some(m=>m.id===id&&m.lane==='system'));
+    const k=far.map(id=>n.lane==='runs'||n.lane==='checks'?(inner.has(id)?col(id):0):(row[id]??0));return k.length?k.reduce((a,b)=>a+b)/k.length:99};
+  const key=new Map(nodes.map(n=>[n,at(n)]));nodes.sort((a,b)=>a.lane===b.lane&&a.lane!=='part'?key.get(a)-key.get(b):0);
   nodes.forEach(n=>{
     const k=pick(n.status,STATUSES,'');
     const b=box(n,STATUS[k],LANE_ROLE[n.lane],k==='unsure'?'guess':''); // colour = lane; status = tag text, guesses dashed
@@ -456,7 +462,10 @@ boot('nodes',data=>{
   wires.setAttribute('class','wires');wires.setAttribute('aria-hidden','true');
   wires.innerHTML=['blue','green','plum','amber','slate'].map(r=>`<marker id="head-${r}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--${r}-e)"/></marker>`).join('')+'<g/><g class="leaders"/>';
   board.append(wires);
-  const live=edges.filter(e=>boxes[e.from]&&boxes[e.to]&&e.from!==e.to);
+  // The system already holds its parts, so a wire between them says nothing.
+  const own=e=>[e.from,e.to].some(id=>boxes[id]?.dataset.lane==='system')&&[e.from,e.to].some(id=>inner.has(id));
+  const live=edges.filter(e=>boxes[e.from]&&boxes[e.to]&&e.from!==e.to&&!own(e));
+  const outer=e=>['runs','checks'].includes(boxes[e.from].dataset.lane)||['runs','checks'].includes(boxes[e.to].dataset.lane);
   const pair=new Set(live.map(e=>e.from+'>'+e.to));
   let current=null,lit=[],labels=[];
   // Where a wire leaves and enters: facing sides when apart sideways, top and bottom when stacked with nothing between, else round the left.
@@ -494,7 +503,9 @@ boot('nodes',data=>{
     const o=board.getBoundingClientRect();
     live.forEach(e=>{
       if(!boxes[e.from].offsetParent||!boxes[e.to].offsetParent)return;
-      const hot=current&&(e.from===current||e.to===current),r=hot?LANE_ROLE[boxes[e.from===current?e.to:e.from].dataset.lane]:'slate',w=route(e,o);
+      const hot=current&&(e.from===current||e.to===current);
+      if(!hot&&outer(e))return; // wires to the people who run it and the checks cross the whole board, so they show only on hover
+      const r=hot?LANE_ROLE[boxes[e.from===current?e.to:e.from].dataset.lane]:'slate',w=route(e,o);
       const path=document.createElementNS(NS,'path');
       path.setAttribute('d',w.d);path.setAttribute('marker-end',`url(#head-${r})`);path.style.stroke=`var(--${r}-e)`;
       if(hot){path.setAttribute("class","hot");if(e.label)labels.push({e,r,x:w.x,y:w.y});g.append(path)}else g.prepend(path);

@@ -57,201 +57,28 @@ Plain words, not jargon:
 <!-- example -->
 ```json
 {
-  "title": "Y2K fix: loan years stored as four digits",
-  "eyebrow": "Fictional bank PR · November 1998",
-  "summary": "Stores loan years as four digits instead of two, so the year 2000 sorts and subtracts correctly.",
-  "caption": "A fictional 1998 bank change: which records it touches and what to check.",
-  "flow": [
-    {
-      "label": "Teller terminals",
-      "detail": "Unchanged.\nTellers still type two digits.",
-      "arrow": {
-        "label": "Add the century",
-        "detail": "Years under 50 become 20YY.\nThe rest become 19YY."
-      },
-      "risks": [
-        {
-          "label": "Wrong century guessed",
-          "detail": "A year typed as 49 becomes 2049, even when 1949 was meant."
-        }
-      ]
-    },
-    {
-      "label": "Loan records",
-      "changed": true,
-      "detail": "The year column grows from 2 digits to 4.\nOld rows get a century by the same rule.",
-      "arrow": {
-        "label": "Read due dates",
-        "detail": "The job now reads four-digit years."
-      },
-      "parts": [
-        {
-          "label": "Year column",
-          "detail": "Grows from 2 characters to 4."
-        },
-        {
-          "label": "Old rows",
-          "detail": "Filled in once, by the same century rule."
-        },
-        {
-          "label": "Index on due date",
-          "detail": "Rebuilt after the fill."
-        }
-      ],
-      "risks": [
-        {
-          "label": "Fill stops halfway",
-          "detail": "Rows with two digits and rows with four would sit side by side."
-        }
-      ],
-      "work": [
-        {
-          "id": "widen",
-          "label": "Widen the year column",
-          "detail": "Old programs still read the first two characters.",
-          "phase": "Before",
-          "owner": "Database"
-        },
-        {
-          "id": "fill",
-          "label": "Fill in old rows",
-          "detail": "Run on a copy first and compare balances.",
-          "phase": "Switch night",
-          "owner": "Database",
-          "needs": [
-            "widen"
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Nightly interest",
-      "changed": true,
-      "detail": "Counts days between dates.\nWith two digits, 2000 minus 1999 came out as −99 years.",
-      "arrow": {
-        "label": "Send entries",
-        "detail": "Each interest entry carries a full year."
-      },
-      "work": [
-        {
-          "id": "interest",
-          "label": "Read four-digit years",
-          "detail": "Goes live the night the fill finishes.",
-          "phase": "Switch night",
-          "owner": "Batch",
-          "needs": [
-            "fill"
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Statements",
-      "changed": true,
-      "detail": "Prints four-digit years.\nSorts by full year, so 2000 follows 1999.",
-      "work": [
-        {
-          "id": "print",
-          "label": "Print four digits",
-          "detail": "The layout gains two characters per date.",
-          "phase": "Switch night",
-          "owner": "Reports",
-          "needs": [
-            "fill"
-          ]
-        },
-        {
-          "label": "Compare a month of statements",
-          "detail": "Old and new runs must agree on every balance.",
-          "phase": "After",
-          "owner": "Reports",
-          "needs": [
-            "print",
-            "interest"
-          ]
-        }
-      ]
-    }
-  ],
-  "sample": {
-    "columns": [
-      "Loan",
-      "Due date",
-      "Year stored"
-    ],
-    "before": {
-      "note": "sorted by year",
-      "rows": [
-        [
-          "L-208",
-          "01-15-00",
-          "00"
-        ],
-        [
-          "L-312",
-          "03-01-28",
-          "28"
-        ],
-        [
-          "L-104",
-          "06-30-99",
-          "99"
-        ]
-      ]
-    },
-    "after": {
-      "note": "sorted by year",
-      "rows": [
-        [
-          "L-104",
-          "06-30-1999",
-          "1999"
-        ],
-        [
-          "L-208",
-          "01-15-2000",
-          "2000"
-        ],
-        [
-          "L-312",
-          "03-01-2028",
-          "2028"
-        ]
-      ]
-    }
-  },
-  "checks": [
-    {
-      "text": "No date falls outside 1950–2049.",
-      "risk": "high"
-    },
-    {
-      "text": "49 becomes 2049. 50 becomes 1950.",
-      "risk": "high"
-    },
-    {
-      "text": "29 February 2000 is accepted.",
-      "risk": "medium"
-    },
-    {
-      "text": "Balances match after the migration.",
-      "risk": "low"
-    }
-  ],
-  "phases": [
-    {
-      "label": "Before",
-      "when": "Any night"
-    },
-    {
-      "label": "Switch night",
-      "when": "One weekend"
-    },
-    {
-      "label": "After",
-      "when": "A month"
-    }
-  ]
+ "title": "Y2K fix: loan years stored as four digits",
+ "eyebrow": "Fictional bank PR · November 1998",
+ "summary": "Stores loan years as four digits instead of two, so the year 2000 sorts and subtracts correctly.",
+ "caption": "A fictional 1998 bank change: which records it touches and what to check.",
+ "flow": [
+  {"label": "Teller terminals", "detail": "Unchanged.\nTellers still type two digits.", "arrow": {"label": "Add the century", "detail": "Years under 50 become 20YY.\nThe rest become 19YY."}, "risks": [{"label": "Wrong century guessed", "detail": "A year typed as 49 becomes 2049, even when 1949 was meant."}]},
+  {"label": "Loan records", "changed": true, "detail": "The year column grows from 2 digits to 4.\nOld rows get a century by the same rule.", "arrow": {"label": "Read due dates", "detail": "The job now reads four-digit years."}, "parts": [{"label": "Year column", "detail": "Grows from 2 characters to 4."}, {"label": "Old rows", "detail": "Filled in once, by the same century rule."}, {"label": "Index on due date", "detail": "Rebuilt after the fill."}], "risks": [{"label": "Fill stops halfway", "detail": "Rows with two digits and rows with four would sit side by side."}], "work": [{"id": "widen", "label": "Widen the year column", "detail": "Old programs still read the first two characters.", "phase": "Before", "owner": "Database"}, {"id": "fill", "label": "Fill in old rows", "detail": "Run on a copy first and compare balances.", "phase": "Switch night", "owner": "Database", "needs": ["widen"]}]},
+  {"label": "Nightly interest", "changed": true, "detail": "Counts days between dates.\nWith two digits, 2000 minus 1999 came out as −99 years.", "arrow": {"label": "Send entries", "detail": "Each interest entry carries a full year."}, "work": [{"id": "interest", "label": "Read four-digit years", "detail": "Goes live the night the fill finishes.", "phase": "Switch night", "owner": "Batch", "needs": ["fill"]}]},
+  {"label": "Statements", "changed": true, "detail": "Prints four-digit years.\nSorts by full year, so 2000 follows 1999.", "work": [{"id": "print", "label": "Print four digits", "detail": "The layout gains two characters per date.", "phase": "Switch night", "owner": "Reports", "needs": ["fill"]}, {"label": "Compare a month of statements", "detail": "Old and new runs must agree on every balance.", "phase": "After", "owner": "Reports", "needs": ["print", "interest"]}]}
+ ],
+ "sample": {"columns": ["Loan", "Due date", "Year stored"], "before": {"note": "sorted by year", "rows": [["L-208", "01-15-00", "00"], ["L-312", "03-01-28", "28"], ["L-104", "06-30-99", "99"]]}, "after": {"note": "sorted by year", "rows": [["L-104", "06-30-1999", "1999"], ["L-208", "01-15-2000", "2000"], ["L-312", "03-01-2028", "2028"]]}},
+ "checks": [
+  {"text": "No date falls outside 1950–2049.", "risk": "high"},
+  {"text": "49 becomes 2049. 50 becomes 1950.", "risk": "high"},
+  {"text": "29 February 2000 is accepted.", "risk": "medium"},
+  {"text": "Balances match after the migration.", "risk": "low"}
+ ],
+ "phases": [
+  {"label": "Before", "when": "Any night"},
+  {"label": "Switch night", "when": "One weekend"},
+  {"label": "After", "when": "A month"}
+ ]
 }
 ```
 <!-- /example -->

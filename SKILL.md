@@ -7,7 +7,7 @@ description: Use first in this repo. Says which skill to read, by what you are h
 
 | You are | Read |
 |---|---|
-| A model asked to explain something as a diagram | Pick one row below, then follow only that skill |
+| A model asked to explain something as a diagram | Pick one row below, then read only that skill's SKILL.md; it has everything you need |
 | An agent changing a template, adding a diagram type or editing these skills | [maintain-diagram-kit](.claude/skills/maintain-diagram-kit/SKILL.md) |
 
 ## Pick by the shape of your data

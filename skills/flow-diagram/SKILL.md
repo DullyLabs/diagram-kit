@@ -57,116 +57,22 @@ Plain words, not jargon:
 <!-- example -->
 ```json
 {
-  "title": "Apollo 11 lunar landing sequence",
-  "eyebrow": "Apollo 11 · 20 July 1969",
-  "caption": "Six steps from undocking to touchdown, including the computer alarms.",
-  "sources": [
-    {
-      "label": "NASA · landing transcript",
-      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html"
-    },
-    {
-      "label": "NASA · Apollo by the Numbers",
-      "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf"
-    }
-  ],
-  "steps": [
-    {
-      "label": "Eagle undocks",
-      "detail": "The lander leaves Columbia, the ship that stays in orbit.",
-      "arrow": {
-        "label": "Look it over",
-        "detail": "Collins checks Eagle from Columbia's window."
-      },
-      "kind": "send",
-      "phase": "Leave orbit"
-    },
-    {
-      "label": "Lower the orbit",
-      "detail": "A 30-second burn behind the Moon.\nThe low point drops to about 15 km.",
-      "arrow": {
-        "label": "Coast down",
-        "detail": "About an hour of falling, engine off."
-      },
-      "kind": "change",
-      "phase": "Leave orbit"
-    },
-    {
-      "label": "Powered descent",
-      "detail": "The engine fires again to brake.\nTwelve minutes to the surface.",
-      "arrow": {
-        "label": "Computer falls behind",
-        "detail": "A radar that isn't needed keeps sending it work."
-      },
-      "kind": "change",
-      "phase": "Land",
-      "parts": [
-        {
-          "label": "Brake",
-          "detail": "The engine fires against the direction of travel to shed orbital speed."
-        },
-        {
-          "label": "Approach",
-          "detail": "Eagle pitches upright, so the crew can see where they are heading."
-        },
-        {
-          "label": "Final descent",
-          "detail": "The pilot picks the spot; the computer holds the rate of descent."
-        }
-      ],
-      "risks": [
-        {
-          "label": "Landing long",
-          "detail": "Landmarks pass early.\nEagle will come down beyond the planned spot."
-        }
-      ]
-    },
-    {
-      "label": "1202 and 1201 alarms",
-      "detail": "The computer is overloaded.\nIt drops minor jobs and keeps steering.\nMission Control says go.",
-      "branch": {
-        "label": "Abort to orbit",
-        "detail": "Not taken.\nEagle would have climbed back to Columbia.",
-        "arrow": {
-          "label": "If steering stops",
-          "detail": "A computer that stopped guiding meant an abort."
-        }
-      },
-      "arrow": {
-        "label": "Keep going",
-        "detail": "Eagle tips upright. The crew can see the ground."
-      },
-      "kind": "check",
-      "phase": "Land"
-    },
-    {
-      "label": "Armstrong takes over",
-      "detail": "The autopilot is heading for a crater full of boulders.\nHe flies past it.",
-      "arrow": {
-        "label": "Find flat ground",
-        "detail": "Low-fuel calls count down while he looks."
-      },
-      "kind": "change",
-      "phase": "Land",
-      "risks": [
-        {
-          "label": "Fuel runs low",
-          "detail": "Mission Control calls 60 seconds, then 30."
-        },
-        {
-          "label": "Dust hides the ground",
-          "detail": "The engine blows dust across the surface in the last metres."
-        }
-      ]
-    },
-    {
-      "label": "Eagle touches down",
-      "detail": "Sea of Tranquility, 20:17 UTC.\nUnder a minute of fuel left.",
-      "kind": "stop",
-      "phase": "Land"
-    }
-  ],
-  "summary": "How Eagle descended from orbit to the surface, including the 1202 and 1201 program alarms and Armstrong's manual landing."
+ "title": "Apollo 11 lunar landing sequence",
+ "eyebrow": "Apollo 11 · 20 July 1969",
+ "caption": "Six steps from undocking to touchdown, including the computer alarms.",
+ "sources": [
+  {"label": "NASA · landing transcript", "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html"},
+  {"label": "NASA · Apollo by the Numbers", "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf"}
+ ],
+ "steps": [
+  {"label": "Eagle undocks", "detail": "The lander leaves Columbia, the ship that stays in orbit.", "arrow": {"label": "Look it over", "detail": "Collins checks Eagle from Columbia's window."}, "kind": "send", "phase": "Leave orbit"},
+  {"label": "Lower the orbit", "detail": "A 30-second burn behind the Moon.\nThe low point drops to about 15 km.", "arrow": {"label": "Coast down", "detail": "About an hour of falling, engine off."}, "kind": "change", "phase": "Leave orbit"},
+  {"label": "Powered descent", "detail": "The engine fires again to brake.\nTwelve minutes to the surface.", "arrow": {"label": "Computer falls behind", "detail": "A radar that isn't needed keeps sending it work."}, "kind": "change", "phase": "Land", "parts": [{"label": "Brake", "detail": "The engine fires against the direction of travel to shed orbital speed."}, {"label": "Approach", "detail": "Eagle pitches upright, so the crew can see where they are heading."}, {"label": "Final descent", "detail": "The pilot picks the spot; the computer holds the rate of descent."}], "risks": [{"label": "Landing long", "detail": "Landmarks pass early.\nEagle will come down beyond the planned spot."}]},
+  {"label": "1202 and 1201 alarms", "detail": "The computer is overloaded.\nIt drops minor jobs and keeps steering.\nMission Control says go.", "branch": {"label": "Abort to orbit", "detail": "Not taken.\nEagle would have climbed back to Columbia.", "arrow": {"label": "If steering stops", "detail": "A computer that stopped guiding meant an abort."}}, "arrow": {"label": "Keep going", "detail": "Eagle tips upright. The crew can see the ground."}, "kind": "check", "phase": "Land"},
+  {"label": "Armstrong takes over", "detail": "The autopilot is heading for a crater full of boulders.\nHe flies past it.", "arrow": {"label": "Find flat ground", "detail": "Low-fuel calls count down while he looks."}, "kind": "change", "phase": "Land", "risks": [{"label": "Fuel runs low", "detail": "Mission Control calls 60 seconds, then 30."}, {"label": "Dust hides the ground", "detail": "The engine blows dust across the surface in the last metres."}]},
+  {"label": "Eagle touches down", "detail": "Sea of Tranquility, 20:17 UTC.\nUnder a minute of fuel left.", "kind": "stop", "phase": "Land"}
+ ],
+ "summary": "How Eagle descended from orbit to the surface, including the 1202 and 1201 program alarms and Armstrong's manual landing."
 }
 ```
 <!-- /example -->

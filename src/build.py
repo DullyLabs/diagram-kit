@@ -40,6 +40,12 @@ def page(name, i, data):
 </html>
 """
 
+def compact(d):
+  """One field, or one list item, per line: the example costs a small model half the tokens of indented JSON."""
+  one = lambda v: json.dumps(v, ensure_ascii=False)
+  rows = [f' "{k}": [\n' + ",\n".join("  " + one(x) for x in v) + "\n ]" if isinstance(v, list) else f' "{k}": {one(v)}' for k, v in d.items()]
+  return "{\n" + ",\n".join(rows) + "\n}"
+
 names = sorted(p.name for p in SRC.iterdir() if (p / "script.js").exists())
 out = pathlib.Path(sys.argv[2]) if sys.argv[1:2] == ["--example"] else None
 for i, name in enumerate(names):
@@ -51,12 +57,13 @@ for i, name in enumerate(names):
   skill = ROOT / "skills" / name
   skill.mkdir(parents=True, exist_ok=True)
   (skill / "template.html").write_text(page(name, i, '{"title":"REPLACE_ME"}'))
+  if (SRC / name / "fill.py").exists(): (skill / "fill.py").write_text((SRC / name / "fill.py").read_text())
   (skill / "example.html").write_text(page(name, i, example))
   desc = re.search(r"^description: (.*)$", (skill / "SKILL.md").read_text(), re.M).group(1).split(". Fills")[0]
   (skill / "README.md").write_text(f"# {name}\n\n**Use it when** {desc.removeprefix('Use when ')}.\n\n**[Open the live example](https://dullylabs.com/diagram-kit/skills/{name}/example.html)**\n\n![{name}, with one detail open](screenshot.png)\n\nThe model copies `template.html` and fills its JSON block as [SKILL.md](SKILL.md) shows; `example.html` is that template filled in.\n")
   md = skill / "SKILL.md"
   s = md.read_text()
-  block = "<!-- example -->\n```json\n" + json.dumps(json.loads(example), indent=2, ensure_ascii=False) + "\n```\n<!-- /example -->"
+  block = "<!-- example -->\n```json\n" + compact(json.loads(example)) + "\n```\n<!-- /example -->"
   s = re.sub(r"<!-- example -->.*?<!-- /example -->", lambda m: block, s, flags=re.S)
   md.write_text(s)
 print("built", ", ".join(names), "->", out or "skills/")

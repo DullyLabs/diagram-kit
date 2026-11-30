@@ -5,18 +5,20 @@ description: Use when planning a large epic that reads from some systems, change
 
 # System plan
 
-1. List what feeds the system, its parts, who it serves, and, if any, the people who run it and what checks that it works.
-2. Copy the template with one shell command. Never retype or rewrite it:
-   `cp ~/.config/opencode/skills/system-plan/template.html ./<epic>-plan.html`
-   (If your skills live elsewhere, use that folder.)
-   No shell or file tools? Reply with only your JSON and tell the user to paste it over `{"title":"REPLACE_ME"}` in a copy of `template.html`.
-3. In the copy, replace `{"title":"REPLACE_ME"}` with your JSON, shaped exactly like the example below. Change nothing else in the file.
-4. Check before you finish:
-   - valid JSON: double quotes, no trailing commas, no comments;
-   - every box and arrow has a `label` (40 characters at most) and a `detail` (200 at most, split lines with `\n`);
-   - plain text only: no HTML, no markdown, no backticks;
-   - a name you are not sure of ends with `(guess)`.
-5. Tell the user the file path and ask them to open it in a browser. You cannot open it yourself.
+1. Learn the system from its README, docs and file list, at most 10 files in all; open code only to settle a fact. You need what moves between which pieces, not how the code works. Then search the code once for what leaves the system (URLs, API keys, SDKs, sync, files shared out): each is a box, and the reader needs every one. This SKILL.md is all you need from the kit: never open its templates, `src/`, `test/` or other docs.
+2. List what feeds the system, its parts, who it serves, and, if any, the people who run it and what checks that it works.
+3. Write your JSON to a file, shaped exactly like the example below, then fill the template with the `fill.py` beside this SKILL.md (`skills/system-plan/fill.py` in the kit):
+   `python3 <this skill's folder>/fill.py <epic>.json <epic>-plan.html`
+   It prints what to fix (bad JSON, long labels, unknown ids, too many wires); fix the JSON and run it again until it says `wrote`.
+   No shell? Reply with only your JSON and tell the user to paste it over `{"title":"REPLACE_ME"}` in a copy of `template.html`.
+4. Keep the wires few, because each one is drawn:
+   - 8 to 14 edges; draw the flows the reader must know and leave out the rest;
+   - one edge per pair of boxes; a two-way flow is one edge whose label says both ways;
+   - never join the system box to its own parts; link outside boxes straight to the part they touch;
+   - a box both read from and written to (a database, a cloud) is one box in `feeds`;
+   - every box outside the system has at least one edge; drop any box you can't join to something.
+5. Labels: 40 characters at most, plain text, no HTML or markdown; a name you are not sure of ends with `(guess)`. `caption` and `footnote` are about the subject, never about how you made the page. `sources` lists only pages you opened; otherwise leave it out.
+6. Tell the user the file path and ask them to open it in a browser. You cannot open it yourself.
 
 Write for a busy reader who must get up to speed: every word must help them understand the content, so cut anything else and never explain how to use the page. The title says plainly what the page covers; no teasers, puns or jokes.
 
@@ -56,307 +58,64 @@ Plain words, not jargon:
 <!-- example -->
 ```json
 {
-  "title": "Singapore water supply: plan to 2061",
-  "eyebrow": "Singapore · water",
-  "caption": "The 1962 Johor water agreement ends in 2061; Singapore's own sources must cover demand by then.",
-  "summary": "Singapore turns used water and seawater into most of its supply, so by 2060 recycled and desalinated water can meet up to 85% of needs.",
-  "lanes": {
-    "runs": "Owner and price",
-    "feeds": "Water sources",
-    "system": "PUB water system",
-    "serves": "Water users",
-    "checks": "Quality checks"
-  },
-  "sources": [
-    {
-      "label": "MSE · water policy",
-      "url": "https://www.mse.gov.sg/policies/water/"
-    },
-    {
-      "label": "gov.sg · the 1962 Water Agreement",
-      "url": "https://www.gov.sg/explainers/can-the-prices-in-the-1962-water-agreement-be-revised/"
-    },
-    {
-      "label": "PUB · 2060 targets (2017)",
-      "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/20170220013/Press%20Statement%20on%20Water%20Price%20Revision_20Feb2017.pdf"
-    },
-    {
-      "label": "PUB · deep tunnels, Dec 2025",
-      "url": "https://www.pub.gov.sg/-/media/PUB/DTSS/PDF/DTSS2-Newsletter_Dec2025.pdf"
-    },
-    {
-      "label": "PUB · 2024 and 2025 price rise",
-      "url": "https://www.pub.gov.sg/Resources/News-Room/PressReleases/2023/09/Water-price-To-rise-from-April-2024-Government-to-provide-support"
-    },
-    {
-      "label": "SFA · drinking water quality",
-      "url": "https://sfa.gov.sg/food-retail/drinking-water-quality"
-    }
-  ],
-  "nodes": [
-    {
-      "id": "pub",
-      "lane": "runs",
-      "label": "PUB",
-      "detail": "The national water agency.\nIt plans, builds and runs every tap."
-    },
-    {
-      "id": "price",
-      "lane": "runs",
-      "label": "Water price",
-      "detail": "Up 20 cents a cubic metre in April 2024 and 30 more in April 2025, so each litre carries its real cost."
-    },
-    {
-      "id": "rain",
-      "lane": "feeds",
-      "label": "Rain catchment",
-      "detail": "About two-thirds of the land drains into reservoirs, through more than 8,000 km of drains and canals."
-    },
-    {
-      "id": "johor",
-      "lane": "feeds",
-      "label": "Johor River (imported)",
-      "detail": "The 1962 agreement lets Singapore draw up to 250 million gallons a day, at 3 sen per 1,000 gallons.",
-      "risks": [
-        {
-          "label": "Agreement ends in 2061",
-          "detail": "After that, the island's own taps must carry the load."
-        }
-      ]
-    },
-    {
-      "id": "sea",
-      "lane": "feeds",
-      "label": "Seawater",
-      "detail": "Unlimited supply; desalination uses the most energy of the four sources."
-    },
-    {
-      "id": "used",
-      "lane": "feeds",
-      "label": "Used water",
-      "detail": "Used water from homes and industry is collected and reclaimed, not discharged."
-    },
-    {
-      "id": "loop",
-      "lane": "system",
-      "label": "PUB water system",
-      "detail": "Collects, treats, supplies and reclaims water across all four sources."
-    },
-    {
-      "id": "tunnels",
-      "lane": "part",
-      "label": "Deep Tunnel Sewerage System",
-      "status": "new",
-      "detail": "Carry used water by gravity to the reclamation plants.\nPhase 2 was about 80% complete at the end of November 2025."
-    },
-    {
-      "id": "newater",
-      "lane": "part",
-      "label": "NEWater factories",
-      "detail": "Four factories clean reclaimed water until it is ultra-pure.\nUp to 55% of needs by 2060."
-    },
-    {
-      "id": "desal",
-      "lane": "part",
-      "label": "Desalination plants",
-      "detail": "Five plants today, a sixth being studied.\nUp to 30% of needs by 2060."
-    },
-    {
-      "id": "reservoirs",
-      "lane": "part",
-      "label": "Reservoirs and waterworks",
-      "detail": "Hold rain and imported water, then treat it to drinking standard."
-    },
-    {
-      "id": "homes",
-      "lane": "serves",
-      "label": "Households",
-      "detail": "About 45% of today's demand.\n141 litres a person a day in 2023."
-    },
-    {
-      "id": "fabs",
-      "lane": "serves",
-      "label": "Industry, including wafer fabs",
-      "detail": "About 55% of demand today, more than 60% by 2065.\nFabs are NEWater's biggest users."
-    },
-    {
-      "id": "buyback",
-      "lane": "serves",
-      "label": "Johor (treated water sold back)",
-      "detail": "Singapore usually sells back 16 million gallons of treated water a day, at 50 sen per 1,000 gallons."
-    },
-    {
-      "id": "tests",
-      "lane": "checks",
-      "label": "Drinking-water tests",
-      "detail": "Samples are tested against Singapore's drinking-water rules, which follow WHO guidelines."
-    }
-  ],
-  "edges": [
-    {
-      "from": "pub",
-      "to": "loop",
-      "label": "Plans, builds and operates",
-      "detail": "One agency owns the whole loop, from drain to tap."
-    },
-    {
-      "from": "price",
-      "to": "homes",
-      "label": "Price per cubic metre",
-      "detail": "Higher prices pay for the new plants and nudge use down."
-    },
-    {
-      "from": "rain",
-      "to": "reservoirs",
-      "label": "Rainwater run-off",
-      "detail": "Drains and canals steer rain into reservoirs."
-    },
-    {
-      "from": "johor",
-      "to": "reservoirs",
-      "label": "Up to 250 million gallons a day",
-      "detail": "Raw river water, under the 1962 agreement."
-    },
-    {
-      "from": "sea",
-      "to": "desal",
-      "label": "Seawater",
-      "detail": "Pumped in and pushed through membranes."
-    },
-    {
-      "from": "used",
-      "to": "tunnels",
-      "label": "Used water from homes and industry",
-      "detail": "Homes and factories alike."
-    },
-    {
-      "from": "tunnels",
-      "to": "newater",
-      "label": "Used water, by gravity",
-      "detail": "Cleaned first at the reclamation plants."
-    },
-    {
-      "from": "newater",
-      "to": "reservoirs",
-      "label": "Added to reservoirs in dry periods",
-      "detail": "NEWater is added to reservoirs when rain runs short."
-    },
-    {
-      "from": "newater",
-      "to": "fabs",
-      "label": "Ultra-pure water",
-      "detail": "Cleaner than tap water, which chipmaking needs."
-    },
-    {
-      "from": "reservoirs",
-      "to": "homes",
-      "label": "Tap water",
-      "detail": "Treated to drinking standard."
-    },
-    {
-      "from": "desal",
-      "to": "homes",
-      "label": "Drinking water",
-      "detail": "Joins the same pipes as reservoir water."
-    },
-    {
-      "from": "loop",
-      "to": "buyback",
-      "label": "Treated water, sold back",
-      "detail": "Johor may buy up to 2% of what Singapore draws."
-    },
-    {
-      "from": "loop",
-      "to": "tests",
-      "label": "Samples from the network",
-      "detail": "Checked against standards based on WHO guidelines."
-    }
-  ],
-  "phases": [
-    {
-      "label": "Now",
-      "when": "2024–2026",
-      "detail": "Finish the tunnels, price water at its cost."
-    },
-    {
-      "label": "By 2060",
-      "detail": "Grow the taps that don't depend on rain or Johor."
-    },
-    {
-      "label": "2061",
-      "detail": "The Johor agreement ends."
-    }
-  ],
-  "plan": [
-    {
-      "label": "Finish the deep tunnel system, phase 2",
-      "detail": "Phase 2 was about 80% complete at 30 November 2025.",
-      "boxes": [
-        "tunnels",
-        "used"
-      ],
-      "phase": "Now",
-      "owner": "PUB"
-    },
-    {
-      "label": "Open Tuas Water Reclamation Plant",
-      "detail": "Treats 650,000 cubic metres of used water from homes and 150,000 from industry a day.",
-      "boxes": [
-        "tunnels"
-      ],
-      "phase": "Now",
-      "owner": "PUB",
-      "needs": [
-        "Finish the deep tunnel system, phase 2"
-      ]
-    },
-    {
-      "label": "Price water at its cost",
-      "detail": "Up 20 cents a cubic metre in 2024 and 30 more in 2025.",
-      "boxes": [
-        "price",
-        "homes"
-      ],
-      "phase": "Now",
-      "owner": "Government"
-    },
-    {
-      "label": "Grow NEWater to 55%",
-      "detail": "More reclaimed water, mostly for industry.",
-      "boxes": [
-        "newater",
-        "fabs"
-      ],
-      "phase": "By 2060",
-      "owner": "PUB",
-      "needs": [
-        "Open Tuas Water Reclamation Plant"
-      ]
-    },
-    {
-      "label": "Grow desalination to 30%",
-      "detail": "A sixth plant is being studied.",
-      "boxes": [
-        "desal"
-      ],
-      "phase": "By 2060",
-      "owner": "PUB"
-    },
-    {
-      "label": "Meet demand without Johor",
-      "detail": "When the 1962 agreement ends, local sources must meet all demand.",
-      "boxes": [
-        "johor",
-        "reservoirs"
-      ],
-      "phase": "2061",
-      "owner": "Government",
-      "needs": [
-        "Grow NEWater to 55%",
-        "Grow desalination to 30%"
-      ]
-    }
-  ]
+ "title": "Singapore water supply: plan to 2061",
+ "eyebrow": "Singapore · water",
+ "caption": "The 1962 Johor water agreement ends in 2061; Singapore's own sources must cover demand by then.",
+ "summary": "Singapore turns used water and seawater into most of its supply, so by 2060 recycled and desalinated water can meet up to 85% of needs.",
+ "lanes": {"runs": "Owner and price", "feeds": "Water sources", "system": "PUB water system", "serves": "Water users", "checks": "Quality checks"},
+ "sources": [
+  {"label": "MSE · water policy", "url": "https://www.mse.gov.sg/policies/water/"},
+  {"label": "gov.sg · the 1962 Water Agreement", "url": "https://www.gov.sg/explainers/can-the-prices-in-the-1962-water-agreement-be-revised/"},
+  {"label": "PUB · 2060 targets (2017)", "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/20170220013/Press%20Statement%20on%20Water%20Price%20Revision_20Feb2017.pdf"},
+  {"label": "PUB · deep tunnels, Dec 2025", "url": "https://www.pub.gov.sg/-/media/PUB/DTSS/PDF/DTSS2-Newsletter_Dec2025.pdf"},
+  {"label": "PUB · 2024 and 2025 price rise", "url": "https://www.pub.gov.sg/Resources/News-Room/PressReleases/2023/09/Water-price-To-rise-from-April-2024-Government-to-provide-support"},
+  {"label": "SFA · drinking water quality", "url": "https://sfa.gov.sg/food-retail/drinking-water-quality"}
+ ],
+ "nodes": [
+  {"id": "pub", "lane": "runs", "label": "PUB", "detail": "The national water agency.\nIt plans, builds and runs every tap."},
+  {"id": "price", "lane": "runs", "label": "Water price", "detail": "Up 20 cents a cubic metre in April 2024 and 30 more in April 2025, so each litre carries its real cost."},
+  {"id": "rain", "lane": "feeds", "label": "Rain catchment", "detail": "About two-thirds of the land drains into reservoirs, through more than 8,000 km of drains and canals."},
+  {"id": "johor", "lane": "feeds", "label": "Johor River (imported)", "detail": "The 1962 agreement lets Singapore draw up to 250 million gallons a day, at 3 sen per 1,000 gallons.", "risks": [{"label": "Agreement ends in 2061", "detail": "After that, the island's own taps must carry the load."}]},
+  {"id": "sea", "lane": "feeds", "label": "Seawater", "detail": "Unlimited supply; desalination uses the most energy of the four sources."},
+  {"id": "used", "lane": "feeds", "label": "Used water", "detail": "Used water from homes and industry is collected and reclaimed, not discharged."},
+  {"id": "loop", "lane": "system", "label": "PUB water system", "detail": "Collects, treats, supplies and reclaims water across all four sources."},
+  {"id": "tunnels", "lane": "part", "label": "Deep Tunnel Sewerage System", "status": "new", "detail": "Carry used water by gravity to the reclamation plants.\nPhase 2 was about 80% complete at the end of November 2025."},
+  {"id": "newater", "lane": "part", "label": "NEWater factories", "detail": "Four factories clean reclaimed water until it is ultra-pure.\nUp to 55% of needs by 2060."},
+  {"id": "desal", "lane": "part", "label": "Desalination plants", "detail": "Five plants today, a sixth being studied.\nUp to 30% of needs by 2060."},
+  {"id": "reservoirs", "lane": "part", "label": "Reservoirs and waterworks", "detail": "Hold rain and imported water, then treat it to drinking standard."},
+  {"id": "homes", "lane": "serves", "label": "Households", "detail": "About 45% of today's demand.\n141 litres a person a day in 2023."},
+  {"id": "fabs", "lane": "serves", "label": "Industry, including wafer fabs", "detail": "About 55% of demand today, more than 60% by 2065.\nFabs are NEWater's biggest users."},
+  {"id": "buyback", "lane": "serves", "label": "Johor (treated water sold back)", "detail": "Singapore usually sells back 16 million gallons of treated water a day, at 50 sen per 1,000 gallons."},
+  {"id": "tests", "lane": "checks", "label": "Drinking-water tests", "detail": "Samples are tested against Singapore's drinking-water rules, which follow WHO guidelines."}
+ ],
+ "edges": [
+  {"from": "pub", "to": "loop", "label": "Plans, builds and operates", "detail": "One agency owns the whole loop, from drain to tap."},
+  {"from": "price", "to": "homes", "label": "Price per cubic metre", "detail": "Higher prices pay for the new plants and nudge use down."},
+  {"from": "rain", "to": "reservoirs", "label": "Rainwater run-off", "detail": "Drains and canals steer rain into reservoirs."},
+  {"from": "johor", "to": "reservoirs", "label": "Up to 250 million gallons a day", "detail": "Raw river water, under the 1962 agreement."},
+  {"from": "sea", "to": "desal", "label": "Seawater", "detail": "Pumped in and pushed through membranes."},
+  {"from": "used", "to": "tunnels", "label": "Used water from homes and industry", "detail": "Homes and factories alike."},
+  {"from": "tunnels", "to": "newater", "label": "Used water, by gravity", "detail": "Cleaned first at the reclamation plants."},
+  {"from": "newater", "to": "reservoirs", "label": "Added to reservoirs in dry periods", "detail": "NEWater is added to reservoirs when rain runs short."},
+  {"from": "newater", "to": "fabs", "label": "Ultra-pure water", "detail": "Cleaner than tap water, which chipmaking needs."},
+  {"from": "reservoirs", "to": "homes", "label": "Tap water", "detail": "Treated to drinking standard."},
+  {"from": "desal", "to": "homes", "label": "Drinking water", "detail": "Joins the same pipes as reservoir water."},
+  {"from": "loop", "to": "buyback", "label": "Treated water, sold back", "detail": "Johor may buy up to 2% of what Singapore draws."},
+  {"from": "loop", "to": "tests", "label": "Samples from the network", "detail": "Checked against standards based on WHO guidelines."}
+ ],
+ "phases": [
+  {"label": "Now", "when": "2024–2026", "detail": "Finish the tunnels, price water at its cost."},
+  {"label": "By 2060", "detail": "Grow the taps that don't depend on rain or Johor."},
+  {"label": "2061", "detail": "The Johor agreement ends."}
+ ],
+ "plan": [
+  {"label": "Finish the deep tunnel system, phase 2", "detail": "Phase 2 was about 80% complete at 30 November 2025.", "boxes": ["tunnels", "used"], "phase": "Now", "owner": "PUB"},
+  {"label": "Open Tuas Water Reclamation Plant", "detail": "Treats 650,000 cubic metres of used water from homes and 150,000 from industry a day.", "boxes": ["tunnels"], "phase": "Now", "owner": "PUB", "needs": ["Finish the deep tunnel system, phase 2"]},
+  {"label": "Price water at its cost", "detail": "Up 20 cents a cubic metre in 2024 and 30 more in 2025.", "boxes": ["price", "homes"], "phase": "Now", "owner": "Government"},
+  {"label": "Grow NEWater to 55%", "detail": "More reclaimed water, mostly for industry.", "boxes": ["newater", "fabs"], "phase": "By 2060", "owner": "PUB", "needs": ["Open Tuas Water Reclamation Plant"]},
+  {"label": "Grow desalination to 30%", "detail": "A sixth plant is being studied.", "boxes": ["desal"], "phase": "By 2060", "owner": "PUB"},
+  {"label": "Meet demand without Johor", "detail": "When the 1962 agreement ends, local sources must meet all demand.", "boxes": ["johor", "reservoirs"], "phase": "2061", "owner": "Government", "needs": ["Grow NEWater to 55%", "Grow desalination to 30%"]}
+ ]
 }
 ```
 <!-- /example -->
