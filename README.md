@@ -6,7 +6,7 @@ Each skill copies one self-contained HTML template and fills only its JSON block
 
 | Skill | Use it for | Example inside |
 |---|---|---|
-| [`flow-diagram`](skills/flow-diagram) | What some code does, step by step | Apollo 11 landing, 1969 |
+| [`flow-diagram`](skills/flow-diagram) | A process or pipeline step by step, with manual work and outside dependencies beside each step | Apollo 11 landing, 1969 |
 | [`before-after`](skills/before-after) | What a big epic or migration changed | Mac moves from Intel to Apple silicon, 2020 |
 | [`pr-explainer`](skills/pr-explainer) | Someone else's data-heavy PR | A 1998 bank's Y2K fix |
 | [`system-plan`](skills/system-plan) | What feeds a system, what's inside, who it serves, plus the plan | Singapore's four water taps |

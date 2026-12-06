@@ -1,17 +1,10 @@
 {
   "title": "Apollo 11 lunar landing sequence",
-  "eyebrow": "Apollo 11 · 20 July 1969",
-  "caption": "Six steps from undocking to touchdown, including the computer alarms.",
-  "sources": [
-    {
-      "label": "NASA · landing transcript",
-      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html"
-    },
-    {
-      "label": "NASA · Apollo by the Numbers",
-      "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf"
-    }
-  ],
+  "summary": "How Eagle descended from orbit to the surface, including the 1202 and 1201 program alarms and Armstrong's manual landing.",
+  "sides": {
+    "left": "Crew by hand",
+    "right": "What the crew relies on"
+  },
   "steps": [
     {
       "label": "Eagle undocks",
@@ -21,7 +14,19 @@
         "detail": "Collins checks Eagle from Columbia's window."
       },
       "kind": "send",
-      "phase": "Leave orbit"
+      "phase": "Leave orbit",
+      "left": [
+        {
+          "label": "Turn Eagle around",
+          "detail": "Armstrong turns Eagle so Collins can see its legs.\n\"The Eagle has wings.\""
+        }
+      ],
+      "right": [
+        {
+          "label": "Columbia",
+          "detail": "Collins stays aboard in orbit and checks Eagle from its window before they part."
+        }
+      ]
     },
     {
       "label": "Lower the orbit",
@@ -31,7 +36,13 @@
         "detail": "About an hour of falling, engine off."
       },
       "kind": "change",
-      "phase": "Leave orbit"
+      "phase": "Leave orbit",
+      "right": [
+        {
+          "label": "Mission Control",
+          "detail": "Reads up the burn's numbers before Eagle goes behind the Moon, then hears how it went when Eagle comes back around."
+        }
+      ]
     },
     {
       "label": "Powered descent",
@@ -41,7 +52,7 @@
         "detail": "A radar that isn't needed keeps sending it work."
       },
       "kind": "change",
-      "phase": "Land",
+      "phase": "Descend",
       "parts": [
         {
           "label": "Brake",
@@ -61,6 +72,22 @@
           "label": "Landing long",
           "detail": "Landmarks pass early.\nEagle will come down beyond the planned spot."
         }
+      ],
+      "left": [
+        {
+          "label": "Start the landing program",
+          "detail": "The crew keys program 63 into the computer, which runs the braking phase."
+        }
+      ],
+      "right": [
+        {
+          "label": "Mission Control",
+          "detail": "Gives the go for powered descent.\nCollins relays it, because Eagle's radio keeps dropping out."
+        },
+        {
+          "label": "Landing radar",
+          "detail": "Measures height and speed over the ground, so the computer can correct its estimate."
+        }
       ]
     },
     {
@@ -79,7 +106,23 @@
         "detail": "Eagle tips upright. The crew can see the ground."
       },
       "kind": "check",
-      "phase": "Land"
+      "phase": "Descend",
+      "left": [
+        {
+          "label": "Report the alarm",
+          "detail": "Armstrong reads out the code: 1202.\nThe crew doesn't know what it means."
+        }
+      ],
+      "right": [
+        {
+          "label": "Mission Control",
+          "detail": "Steve Bales and Jack Garman know the alarm is safe if it doesn't keep repeating.\nCapcom Charlie Duke says go."
+        },
+        {
+          "label": "Guidance computer",
+          "detail": "Restarts, drops minor jobs and keeps steering."
+        }
+      ]
     },
     {
       "label": "Armstrong takes over",
@@ -99,14 +142,51 @@
           "label": "Dust hides the ground",
           "detail": "The engine blows dust across the surface in the last metres."
         }
+      ],
+      "left": [
+        {
+          "label": "Armstrong flies by hand",
+          "detail": "He switches the computer to semi-manual and steers past the boulders."
+        },
+        {
+          "label": "Aldrin calls out the numbers",
+          "detail": "Height, speed and fuel, aloud, so Armstrong can keep looking outside."
+        }
+      ],
+      "right": [
+        {
+          "label": "Mission Control",
+          "detail": "Calls the fuel left: 60 seconds, then 30."
+        }
       ]
     },
     {
       "label": "Eagle touches down",
       "detail": "Sea of Tranquility, 20:17 UTC.\nUnder a minute of fuel left.",
       "kind": "stop",
-      "phase": "Land"
+      "phase": "Land",
+      "left": [
+        {
+          "label": "Engine off",
+          "detail": "A probe under a leg touches the ground and the contact light comes on.\nArmstrong shuts the engine down."
+        }
+      ],
+      "right": [
+        {
+          "label": "Mission Control",
+          "detail": "\"We copy you on the ground.\""
+        }
+      ]
     }
   ],
-  "summary": "How Eagle descended from orbit to the surface, including the 1202 and 1201 program alarms and Armstrong's manual landing."
+  "sources": [
+    {
+      "label": "NASA · landing transcript",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html"
+    },
+    {
+      "label": "NASA · Apollo by the Numbers",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf"
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 # flow-diagram
 
-**Use it when** asked to explain how some code, job or process works step by step, or for a flowchart or flow diagram.
+**Use it when** asked to explain how some code, job, process or pipeline works step by step, or for a flowchart, flow or pipeline diagram.
 
 **[Open the live example](https://dullylabs.com/diagram-kit/skills/flow-diagram/example.html)**
 
