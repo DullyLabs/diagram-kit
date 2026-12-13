@@ -28,7 +28,7 @@ Each skill is a folder with a `SKILL.md` and a standalone `template.html`, with 
 git clone https://github.com/DullyLabs/diagram-kit && cp -r diagram-kit/skills/* ~/.config/opencode/skills/
 ```
 
-Then ask: "explain this PR as a diagram". Each skill's folder has a screenshot and a filled-in `example.html` (live at `https://dullylabs.com/diagram-kit/skills/<name>/example.html` once Pages is on).
+Then ask: "explain this PR as a diagram". Each skill's folder has a screenshot and a filled-in `example.html` (live at `https://dullylabs.com/diagram-kit/skills/<name>/example.html`).
 
 ![Flow](skills/flow-diagram/screenshot.png)
 ![Before and after](skills/before-after/screenshot.png)
